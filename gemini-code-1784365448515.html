@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新青安 3.0 貸款條件試算 - 信義房屋</title>
+    <style>
+        :root {
+            /* 信義房屋經典企業識別配色 */
+            --sinyi-green: #008d3f;       /* 信義質感綠 */
+            --sinyi-green-hover: #007534; /* 深綠色（按鈕/聚焦） */
+            --sinyi-yellow: #ffcb05;      /* 信義活力黃 */
+            --sinyi-light-green: #f2fbf5; /* 淺綠底色（篩選區背景） */
+            --border-color: #cbd5e0;
+            --text-color: #2d3748;
+            --warning-color: #fffdf0;     /* 貼近黃色的柔和警示背景 */
+            --warning-border: #fbd38d;
+            --danger-color: #e53e3e;
+        }
+        
+        body {
+            font-family: "PingFang TC", "Helvetica Neue", Helvetica, Arial, "Microsoft JhengHei", sans-serif;
+            background-color: #f4f7f5;
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15 rgba(0, 141, 63, 0.06), 0 1px 5px rgba(0, 0, 0, 0.08);
+            border-top: 6px solid var(--sinyi-green); /* 頂部企業色粗線 */
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 2px solid var(--sinyi-light-green);
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            color: var(--sinyi-green);
+            margin: 0 0 10px 0;
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        .meta-info {
+            font-size: 14px;
+            color: #555;
+            font-weight: bold;
+        }
+
+        .filter-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            background: var(--sinyi-light-green);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #e1f3e8;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: var(--sinyi-green-hover);
+            font-size: 14px;
+        }
+
+        select, input {
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 15px;
+            background-color: white;
+            outline: none;
+            transition: all 0.2s;
+            box-sizing: border-box;
+            width: 100%;
+        }
+
+        select:focus, input:focus {
+            border-color: var(--sinyi-green);
+            box-shadow: 0 0 0 3px rgba(0, 141, 63, 0.15);
+        }
+
+        .alert-box {
+            background-color: var(--warning-color);
+            border: 1px solid var(--warning-border);
+            padding: 12px 15px;
+            border-radius: 6px;
+            margin-bottom: 25px;
+            font-size: 14px;
+            color: #b7791f;
+            font-weight: 500;
+            display: none;
+            border-left: 4px solid var(--sinyi-yellow); /* 黃色警示條 */
+        }
+
+        .results-section {
+            margin-top: 20px;
+        }
+
+        .results-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: var(--sinyi-green);
+            border-left: 4px solid var(--sinyi-green);
+            padding-left: 10px;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        th {
+            background-color: var(--sinyi-green);
+            color: white;
+            padding: 12px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        td {
+            padding: 15px 12px;
+            border-bottom: 1px solid #e6eee9;
+            font-size: 14px;
+        }
+
+        tr:hover {
+            background-color: #f9fbf9;
+        }
+
+        .period-header {
+            font-size: 12px;
+            color: #e6f7ee;
+            display: block;
+            margin-top: 2px;
+        }
+
+        .amount-interest {
+            color: #d63031;
+            font-weight: 500;
+        }
+
+        .amount-principal {
+            color: var(--sinyi-green-hover);
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        .info-section {
+            margin-top: 40px;
+            border-top: 2px solid #e6eee9;
+            padding-top: 25px;
+        }
+
+        .info-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--sinyi-green);
+            margin-bottom: 15px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .info-card {
+            background: #fafcfb;
+            border: 1px solid #e6eee9;
+            padding: 18px;
+            border-radius: 8px;
+        }
+
+        .info-card h3 {
+            margin: 0 0 10px 0;
+            font-size: 15px;
+            color: var(--sinyi-green);
+            border-bottom: 1px solid #e6eee9;
+            padding-bottom: 8px;
+        }
+
+        .info-card ul {
+            margin: 0;
+            padding-left: 20px;
+            font-size: 14px;
+            color: #4a5568;
+        }
+
+        .info-card li {
+            margin-bottom: 6px;
+        }
+
+        /* 免責聲明樣式 */
+        .disclaimer-section {
+            margin-top: 40px;
+            padding: 20px;
+            background-color: #f8fafc;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .disclaimer-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #718096;
+            margin-bottom: 8px;
+        }
+
+        .disclaimer-content {
+            font-size: 12px;
+            color: #a0aec0;
+            text-align: justify;
+            margin: 0;
+        }
+
+        @media (max-width: 600px) {
+            body { padding: 10px; }
+            .container { padding: 15px; }
+            th, td { padding: 8px 4px; font-size: 12px; }
+            .period-header { font-size: 11px; }
+            .info-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>新青安 3.0 貸款條件試算</h1>
+        <div class="meta-info">政策實施期間：2026/08/01 ～ 2029/07/31</div>
+    </div>
+
+    <!-- 條件篩選區 -->
+    <div class="filter-section">
+        
+        <!-- 額度上限判定 -->
+        <div class="form-group">
+            <label for="identity">符合身分類別 (額度上限)</label>
+            <select id="identity">
+                <option value="1000">一般自住 (上限1000萬)</option>
+                <option value="1200">新婚2年內家庭 (上限1200萬)</option>
+                <option value="1500" selected>育有未成年子女家庭 (上限1500萬)</option>
+            </select>
+        </div>
+
+        <!-- 貸款金額自填空白框 -->
+        <div class="form-group">
+            <label for="amountInput">貸款金額 (萬元)</label>
+            <input type="number" id="amountInput" value="1500" min="1" max="2500" placeholder="請輸入貸款萬元">
+        </div>
+
+        <!-- 貸款年限組合 -->
+        <div class="form-group">
+            <label for="yearsSelect">固定年限點選</label>
+            <select id="yearsSelect">
+                <option value="">-- 請選擇 --</option>
+                <option value="20">20 年</option>
+                <option value="30">30 年</option>
+                <option value="40">40 年</option>
+            </select>
+            <label for="yearsInput" style="margin-top: 10px; font-weight: normal; font-size: 12px; color: #718096;">或自行輸入年限：</label>
+            <input type="number" id="yearsInput" value="22" min="1" max="40" placeholder="請填寫年">
+        </div>
+
+        <!-- 寬限期選擇 -->
+        <div class="form-group">
+            <label for="grace">寬限期 (年)</label>
+            <select id="grace">
+                <option value="0">0 年</option>
+                <option value="1">1 年</option>
+                <option value="2">2 年</option>
+                <option value="3">3 年</option>
+                <option value="4">4 年</option>
+                <option value="5" selected>5 年</option>
+            </select>
+        </div>
+
+        <!-- 申貸人年齡 -->
+        <div class="form-group">
+            <label for="age">申貸人年齡 (歲)</label>
+            <input type="number" id="age" value="35" min="18" max="100">
+        </div>
+    </div>
+
+    <!-- 即時防呆警示 -->
+    <div id="alertBox" class="alert-box"></div>
+
+    <!-- 查詢結果區 -->
+    <div class="results-section">
+        <div class="results-title">利息補貼遞減機制動態精算結果 (本息平均攤還)</div>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>
+                            前 3 年補貼期
+                            <span class="period-header">利率 1.775% (第1~36期)</span>
+                        </th>
+                        <th>
+                            第 4 年 (補貼減少半碼)
+                            <span class="period-header">利率 1.900% (第37~48期)</span>
+                        </th>
+                        <th>
+                            第 5 年 (補貼再減少半碼)
+                            <span class="period-header">利率 2.025% (第49~60期)</span>
+                        </th>
+                        <th>
+                            第 6~7 年 (補貼再減少半碼)
+                            <span class="period-header">利率 2.150% (第61~72期)</span>
+                        </th>
+                        <th>
+                            第 73 期起 (補貼完全退場)
+                            <span class="period-header">利率 2.275% (第73期起)</span>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td id="stage1">--</td>
+                        <td id="stage2">--</td>
+                        <td id="stage3">--</td>
+                        <td id="stage4">--</td>
+                        <td id="stage5">--</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- 注意事項與地理限制說明區 -->
+    <div class="info-section">
+        <div class="info-title">新青安 3.0 申貸資格與重要限制</div>
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>一、年齡與還款年限限制</h3>
+                <ul>
+                    <li><strong>年齡上限：</strong>借款人申貸時須<strong>未滿 50 歲</strong>。</li>
+                    <li><strong>雙重指標：</strong>「申貸年齡 ＋ 貸款年限」合計<strong>不得超過 80</strong>。</li>
+                    <li>新青安政策法定最長年限為 <strong>40 年</strong>。</li>
+                </ul>
+            </div>
+            <div class="info-card">
+                <h3>二、地理區域與房屋總價上限</h3>
+                <ul>
+                    <li><strong>臺北市：</strong>最高 <strong>3,500 萬元</strong></li>
+                    <li><strong>新北市、新竹縣（市）：</strong>最高 <strong>2,500 萬元</strong></li>
+                    <li><strong>其他所有縣市：</strong>最高 <strong>2,000 萬元</strong></li>
+                    <li>超過總價上限之物件，完全無法申貸此方案。</li>
+                </ul>
+            </div>
+            <div class="info-card">
+                <h3>三、排富所得與額度上限說明</h3>
+                <ul>
+                    <li><strong>個人年所得：</strong>借款人本人年所得總額不得超過 <strong>200 萬元</strong>。</li>
+                    <li><strong>無自有住宅：</strong>本人、配偶及未成年子女名下均無自有住宅。</li>
+                    <li><strong>額度上限：</strong>一般自住最高 1000 萬；新婚2年內家庭最高 1200 萬；育有未成年子女家庭最高 1500 萬。</li>
+                </ul>
+            </div>
+            <div class="info-card">
+                <h3>四、利息補貼退場與貸後管理</h3>
+                <ul>
+                    <li><strong>利息補貼：</strong>前 3 年完整利息補貼（優惠利率 1.775%），自第 4 年起補貼逐年減少半碼，利息補貼遞減機制。</li>
+                    <li>全面取消二段式，改為<strong>一段式機動利率</strong>。</li>
+                    <li>若查獲非自住（如出租、人頭戶），將追回溢領利息並改為一般貸款。</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- 免責聲明區區塊 -->
+    <div class="disclaimer-section">
+        <div class="disclaimer-title">※ 免責聲明</div>
+        <p class="disclaimer-content">
+            本網頁所提供之試算結果（包含各階段之寬限期利息、每月負擔本息與利率級距）均係依據內政部、行政院最新公佈之「財政部健全新青安貸款方案 3.0」政策規範及標準精算公式進行之模擬測算，僅供申貸參考之用。各階段實際核貸金額、還款年限、寬限期、適用利率以及最終月付金額，仍須視申貸人個人信用狀況、收支比、排富年所得所得資格審查、標的物件之實際鑑價與坐落地理區域等雙重指標為準。最終核貸與發放結果，悉依承貸公股銀行之官方審核與內部授信規範為最終依據。
+        </p>
+    </div>
+</div>
+
+<script>
+function pmt(ratePerMonth, numberOfMonths, loanAmount, type = 0) {
+    if (ratePerMonth === 0) return loanAmount / numberOfMonths;
+    if (type === 1) return loanAmount * ratePerMonth;
+    return (loanAmount * ratePerMonth * Math.pow(1 + ratePerMonth, numberOfMonths)) / (Math.pow(1 + ratePerMonth, numberOfMonths) - 1);
+}
+
+const identitySelect = document.getElementById('identity');
+const amountInput = document.getElementById('amountInput');
+const yearsSelect = document.getElementById('yearsSelect');
+const yearsInput = document.getElementById('yearsInput');
+
+function initSelectState() {
+    if (yearsInput.value === '20' || yearsInput.value === '30' || yearsInput.value === '40') {
+        yearsSelect.value = yearsInput.value;
+    } else {
+        yearsSelect.value = "";
+    }
+}
+
+identitySelect.addEventListener('change', function() {
+    amountInput.value = this.value;
+    updateCalculator();
+});
+
+amountInput.addEventListener('input', function() {
+    updateCalculator();
+});
+
+yearsSelect.addEventListener('change', function() {
+    if (this.value !== "") {
+        yearsInput.value = this.value;
+        updateCalculator();
+    }
+});
+yearsInput.addEventListener('input', function() {
+    if (this.value === '20' || this.value === '30' || this.value === '40') {
+        yearsSelect.value = this.value;
+    } else {
+        yearsSelect.value = "";
+    }
+    updateCalculator();
+});
+
+function updateCalculator() {
+    const identityLimit = parseInt(identitySelect.value);
+    let amountAmt = parseFloat(amountInput.value) || 0;
+    const years = parseInt(yearsInput.value) || 0;
+    let grace = parseInt(document.getElementById('grace').value) || 0;
+    const age = parseInt(document.getElementById('age').value) || 0;
+    
+    const alertBox = document.getElementById('alertBox');
+    alertBox.style.display = "none";
+    alertBox.innerHTML = "";
+
+    if (amountAmt <= 0 || years <= 0) {
+        clearTable("請輸入正確金額與年限");
+        return;
+    }
+
+    if (amountAmt > identityLimit) {
+        alertBox.style.display = "block";
+        alertBox.innerHTML = `⚠️ <strong>超過額度上限：</strong>您目前選取的身份類別最高貸款額度為 <strong>${identityLimit} 萬元</strong>。現已自動為您以最大上限進行計算。`;
+        amountAmt = identityLimit;
+        amountInput.value = identityLimit;
+    }
+
+    if (grace >= years) {
+        alertBox.style.display = "block";
+        alertBox.innerHTML = `⚠️ <strong>寬限期錯誤：</strong>寬限期 (${grace}年) 不能大於或等於總貸款年限 (${years}年)！現已將寬限期自動修正為 0 年。`;
+        grace = 0;
+        document.getElementById('grace').value = 0;
+    }
+
+    if (years > 40) {
+        alertBox.style.display = "block";
+        alertBox.innerHTML = `⚠️ <strong>不符政策規定：</strong>新青安 3.0 法定最長貸款年限為 <strong>40 年</strong>。`;
+        clearTable("年限超過40年");
+        return;
+    }
+
+    if (age >= 50) {
+        alertBox.style.display = "block";
+        alertBox.innerHTML = `⚠️ <strong>資格不符：</strong>新青安 3.0 規定借款人申貸時須【未滿 50 歲】！`;
+        clearTable("不符年齡規範");
+        return;
+    }
+    
+    if ((age + years) > 80) {
+        alertBox.style.display = "block";
+        const maxAllowedYears = 80 - age;
+        alertBox.innerHTML = `⚠️ <strong>還款年限不合規：</strong>新青安 3.0 規定【申貸年齡 (${age}歲) ＋ 貸款年限 (${years}年) ＝ ${age + years}】，已超過上限 80！<br>👉 該年齡最大可申貸年限為 <strong>${maxAllowedYears} 年</strong>。`;
+        clearTable("加總超過80");
+        return;
+    }
+
+    const totalMonths = years * 12;
+    const graceMonths = grace * 12;
+    const amortMonths = totalMonths - graceMonths;
+    const principalValue = amountAmt * 10000;
+
+    const rates = [0.01775, 0.01900, 0.02025, 0.02150, 0.02275];
+    let stageOutputs = ["", "", "", "", ""];
+
+    for (let i = 0; i < 5; i++) {
+        const monthlyRate = rates[i] / 12;
+        let currentStartMonth, currentEndMonth;
+        
+        if (i === 0) { currentStartMonth = 1; currentEndMonth = 36; }
+        else if (i === 1) { currentStartMonth = 37; currentEndMonth = 48; }
+        else if (i === 2) { currentStartMonth = 49; currentEndMonth = 60; }
+        else if (i === 3) { currentStartMonth = 61; currentEndMonth = 72; }
+        else { currentStartMonth = 73; currentEndMonth = totalMonths; }
+
+        if (currentStartMonth > totalMonths) {
+            stageOutputs[i] = `<span class="hint-text">（貸款已結清）</span>`;
+            continue;
+        }
+
+        let hasGraceInPeriod = (graceMonths >= currentStartMonth);
+        let hasAmortInPeriod = (totalMonths >= currentStartMonth && graceMonths < currentEndMonth);
+        let outputStr = "";
+
+        if (hasGraceInPeriod) {
+            const gracePmt = Math.round(pmt(monthlyRate, totalMonths, principalValue, 1));
+            outputStr += `<span class="amount-interest">寬限期利息:<br>$${gracePmt.toLocaleString()}</span>`;
+        }
+        
+        if (hasAmortInPeriod) {
+            const amortPmt = Math.round(pmt(monthlyRate, amortMonths, principalValue, 0));
+            if (outputStr !== "") outputStr += `<hr style="border:0;border-top:1px dashed #e6eee9;margin:5px 0;">`;
+            outputStr += `<span class="amount-principal">每月負擔本息:<br>$${amortPmt.toLocaleString()}</span>`;
+        }
+
+        stageOutputs[i] = outputStr;
+    }
+
+    for (let i = 1; i <= 5; i++) {
+        document.getElementById(`stage${i}`).innerHTML = stageOutputs[i-1];
+    }
+}
+
+function clearTable(msg) {
+    for (let i = 1; i <= 5; i++) {
+        document.getElementById(`stage${i}`).innerHTML = `<span style="color:#e53e3e;font-weight:bold;">${msg}</span>`;
+    }
+}
+
+document.getElementById('grace').addEventListener('change', updateCalculator);
+document.getElementById('age').addEventListener('input', updateCalculator);
+
+initSelectState();
+updateCalculator();
+</script>
+
+</body>
+</html>
