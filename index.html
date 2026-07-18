@@ -60,7 +60,7 @@
             grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
         }
 
-        /* 實體圖片 LOGO 浮水印（隨屏滾動，雙軌並存） */
+        /* 實體圖片 LOGO 浮水印（【修正】改用純英文路徑，解決 GitHub 處理中文檔名亂碼問題） */
         body::after {
             content: "";
             position: fixed;
@@ -71,7 +71,7 @@
             z-index: -2;
             opacity: 0.035; 
             pointer-events: none;
-            background-image: url("信義房屋LOGO去背.png");
+            background-image: url("sinyi-logo.png");
             background-repeat: repeat;
             background-size: 240px 60px; 
             background-attachment: fixed; 
@@ -474,7 +474,8 @@
                 </div>
                 <div class="form-group" style="margin-bottom: 0;">
                     <span class="sub-label" style="font-weight: bold; color:#4a5568;">一般房貸市場利率 (%)</span>
-                    <input type="number" id="generalRate" value="2.18" step="0.01" min="1">
+                    <!-- 【修正】將預估利率預設值從 2.18% 改為 2.5% -->
+                    <input type="number" id="generalRate" value="2.5" step="0.01" min="1">
                 </div>
             </div>
         </div>
@@ -675,7 +676,7 @@ function updateSystem() {
 
     const generalYears = parseInt(document.getElementById('generalYearsInput').value) || 0;
     const generalGrace = parseInt(document.getElementById('generalGrace').value);
-    const generalRate = (parseFloat(document.getElementById('generalRate').value) || 2.18) / 100;
+    const generalRate = (parseFloat(document.getElementById('generalRate').value) || 2.5) / 100;
 
     const alertBox = document.getElementById('alertBox');
     alertBox.className = "alert-box"; 
